@@ -2,7 +2,7 @@
 
 A static page on which clinicians from outside the project check what the living evidence base is measured
 against. The evidence base is built automatically from the abstracts of randomized trials: for each abstract a
-program writes down every result it states between two groups. This page holds three kinds of checks. Each
+program writes down every result it states between two groups. This page holds four kinds of checks. Each
 reviewer has one personal code, every answer is saved as soon as a screen is saved, and the parts can be done in
 any order, over as many sittings as the reviewer likes, on any device.
 
@@ -19,10 +19,12 @@ sites, in the tables `lebrev_evaluators` and `lebrev_ratings`).
 | Case study | does a trial meet the inclusion criteria of a Cochrane review that does not include it | 61 papers | about 2 hours |
 | Second reading, major depression | is a record a correct reading of its abstract | 40 records | about 1 hour |
 | Second reading, obesity | the same | 40 records | about 1 hour |
+| Comparison of programs, major depression | the same, for records written down by more than one program | 96 records | about 2 h 30 min |
+| Comparison of programs, obesity | the same | 96 records | about 2 h 30 min |
 
 None of the times is measured. The answer keys are scaled from the figure of the reader study page (about three
 hours for the 368 rows of the obesity key); the case study counts two minutes a paper and the second reading a
-minute and a half a record. The time on screen of every item is stored with its answer.
+minute and a half a record (the comparison too). The time on screen of every item is stored with its answer.
 
 ### Check of an answer key
 
@@ -55,12 +57,20 @@ direction and the sentence it was read from. The project has judged every record
 keys itself. Here a reviewer judges 40 records per area again, without that judgement: the abstract on the left
 with the sentence underlined, the record on the right, and the question "Is this record a correct reading of
 the abstract?" with **Correct**, **Not correct** or **Cannot decide**; a comment is required unless Correct.
-The 40 are every record of the reported sets that the project judged wrong or ambiguous (6 for major
-depression, 8 for obesity), filled up with records it judged correct, chosen and ordered by a fixed hash. The
-page does not say which is which, and the file that does stays in the evidence base repository
-(`docs/evaluation/expert_review/second_reading_key.jsonl`); it must not be copied here. The sample is therefore
-not a random sample of all records, and agreement has to be reported apart for the two kinds. Type 2 diabetes
-has no set yet; the database already accepts its sheet.
+The 40 are a mix of records the project judged in different ways, chosen and ordered by a fixed hash. The page
+does not say which is which, and the file that does stays in the evidence base repository; it must not be
+copied here, and this file does not describe the mix. Type 2 diabetes has no set yet; the database already
+accepts its sheet.
+
+### Comparison of programs
+
+The screen, the three answers and the conventions of the second reading, for records that more than one
+program wrote down from the abstracts of an answer key. A few records were changed on purpose, so that it can
+be measured how often a wrong record is noticed; the introduction of the part says so. Nothing on the page, in
+`data/compare.json` or in this repository says which program wrote a record, how many each wrote, or which
+records were changed: the file that does stays in the evidence base repository and must not be copied here.
+Only the first sentence a record quotes is shown. The answers go to the sheets of the second reading under the
+item ids `R101` to `R196`, so the database needed no change. Type 2 diabetes has no set yet.
 
 ## Run it locally
 
@@ -121,10 +131,11 @@ Sheet `case`, items `C01` to `C61`:
 `reasons` is filled with `not_eligible` only. `opened_paper` is true when the reviewer followed the link to
 PubMed.
 
-Sheets `second_mdd`, `second_ob`, items `R01` to `R40`:
+Sheets `second_mdd`, `second_ob`, items `R01` to `R40` (second reading) and `R101` to `R196` (comparison of
+programs, `"task": "compare"`, `no` 1 to 96):
 
 ```json
-{"task": "second", "set": "mdd", "no": 12, "choice": "correct" | "not_correct" | "unsure",
+{"task": "second" | "compare", "set": "mdd", "no": 12, "choice": "correct" | "not_correct" | "unsure",
  "comment": "...", "version": "2026-12-06", "changed": false}
 ```
 
@@ -139,6 +150,7 @@ looks for words that must not be on the page.
 data/key_mdd.json, key_t2d.json, key_ob.json   the three answer keys (abstracts, rows, notes written with the key)
 data/case.json                                 the 61 papers, the three reviews, their criteria and included trials
 data/records.json                              2 sets of 40 records, each with its abstract
+data/compare.json                              2 sets of 96 records, each with its abstract (`compare`, not `build`, writes it)
 ```
 
 ## Files
@@ -149,7 +161,7 @@ assets/app.js                        entry: settings, data files, first screen
 assets/views.js                      welcome (start or resume with a code), home with every part, top bar, download
 assets/key.js                        check of an answer key
 assets/case.js                       case study judging
-assets/records.js                    second reading of records
+assets/records.js                    second reading of records, and the comparison of programs
 assets/storage.js, sync.js, api.js,  localStorage (answers, drafts, queue), save queue with retries,
   dom.js                             Supabase calls, element builder
 assets/style.css

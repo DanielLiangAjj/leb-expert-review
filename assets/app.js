@@ -35,15 +35,16 @@ async function main() {
   let keys;
   let caseData;
   let recordData;
+  let compareData;
   try {
     // Every part must load: a reviewer must never see a part as done or absent because a file was slow.
-    [keys, caseData, recordData] = await Promise.all([
-      Promise.all(KEY_FILES.map(getJSON)), getJSON('data/case.json'), getJSON('data/records.json')]);
+    [keys, caseData, recordData, compareData] = await Promise.all([
+      Promise.all(KEY_FILES.map(getJSON)), getJSON('data/case.json'), getJSON('data/records.json'), getJSON('data/compare.json')]);
   } catch {
     showFatal('The page could not load its data. Check your connection and reload the page.');
     return;
   }
-  initUI({ keys, caseData, recordData });
+  initUI({ keys, caseData, recordData, compareData });
   sync.start();
   showWelcome();
 }

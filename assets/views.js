@@ -10,7 +10,7 @@ import * as casePart from './case.js';
 import * as recordPart from './records.js';
 
 /** Stored with every answer; bump it whenever an answer format changes. */
-export const APP_VERSION = '1.0';
+export const APP_VERSION = '1.1';
 const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // Crockford base32: no I, L, O, U
 const CODE_RE = /^[0-9A-HJKMNP-TV-Z]{10}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,11 +33,11 @@ const $ = (id) => document.getElementById(id);
 const time = (iso) => Date.parse(iso) || 0;
 const mount = (node) => $('main').replaceChildren(node);
 
-export function initUI({ keys, caseData, recordData }) {
+export function initUI({ keys, caseData, recordData, compareData }) {
   const context = { session: () => session, saveRecord, renderTopbar, renderBanners, setWide, showHome, mount, version: APP_VERSION };
   keyPart.init(context, keys);
   casePart.init(context, caseData);
-  recordPart.init(context, recordData);
+  recordPart.init(context, recordData, compareData);
   sync.onStatus((info) => { syncInfo = info; paintStatus(); });
   // The "Email me my code" menu closes on a click elsewhere and on Escape.
   document.addEventListener('click', (event) => {
@@ -79,6 +79,14 @@ function parts() {
     out.push({
       group: 'Second reading of records', tag: 'Second reading', title: set.title, unit: 'records',
       what: `For ${recordPart.total(set)} single results our program wrote down from abstracts on ${set.area}, you say whether each is a correct reading of its abstract.`,
+      size: `${recordPart.total(set)} records`, minutes: recordPart.minutes(set),
+      total: recordPart.total(set), done: session ? recordPart.done(set) : 0, open: () => recordPart.open(set),
+    });
+  }
+  for (const set of recordPart.allCompare()) {
+    out.push({
+      group: 'Comparison of programs', tag: 'Comparison', title: set.title, unit: 'records',
+      what: `For ${recordPart.total(set)} single results that more than one program wrote down from abstracts on ${set.area}, you say whether each is a correct reading of its abstract. The page does not say which program wrote which.`,
       size: `${recordPart.total(set)} records`, minutes: recordPart.minutes(set),
       total: recordPart.total(set), done: session ? recordPart.done(set) : 0, open: () => recordPart.open(set),
     });
@@ -245,7 +253,7 @@ export function showWelcome() {
     h('p', { class: 'lede' }, PURPOSE),
     table,
     h('p', { class: 'muted' }, 'The times are estimates, not measured times. You may have been asked to do some of the parts only.'),
-    h('p', { class: 'consent' }, 'Your name and email are stored so we can credit and contact you; nothing else about you is collected.'),
+    h('p', { class: 'consent' }, 'Taking part is voluntary, and you can stop at any time. Your name and email are stored so we can credit and contact you. With each answer the page stores when it was saved and how long its screen was open, and at sign-up the type of browser. Nothing else about you is collected.'),
     current && current.code ? continuePanel(current) : [startPanel(), resumePanel()]));
   window.scrollTo(0, 0);
 }
