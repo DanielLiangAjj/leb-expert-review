@@ -245,7 +245,7 @@ export function showWelcome() {
       h('td', {}, `${p.tag}: ${p.title}`), h('td', {}, p.what),
       h('td', { class: 'num' }, p.size), h('td', { class: 'num' }, timeWords(p.minutes))))),
     h('tfoot', {}, h('tr', {},
-      h('td', {}, 'In all'), h('td', {}, 'in any order, over as many sittings as you like'),
+      h('td', {}, 'In all'), h('td', {}, 'in the order listed if you can, over as many sittings as you like'),
       h('td', { class: 'num' }, ''), h('td', { class: 'num' }, timeWords(totalMin)))));
   const current = store.getCurrent();
   mount(h('section', { class: 'welcome' },
@@ -472,7 +472,7 @@ function showHome(flash = '', first = false) {
     flash ? h('p', { class: 'note-done' }, flash) : null,
     h('h1', {}, allDone ? 'Thank you' : `Welcome, ${session.name}`),
     h('p', { class: 'lede' }, allDone ? 'You have finished every part.'
-      : 'The parts can be done in any order, each over as many sittings as you like. You may have been asked to do some of them only. Stop whenever you like and come back with your code.'),
+      : 'Please do the parts in the order listed if you can, the answer keys first; each can be done over as many sittings as you like. You may have been asked to do some of them only. Stop whenever you like and come back with your code.'),
     first ? codeLine() : null,
     groups.map((g) => [
       h('h2', { class: 'group-title' }, g.name),

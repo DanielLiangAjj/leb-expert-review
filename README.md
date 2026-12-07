@@ -3,8 +3,8 @@
 A static page on which clinicians from outside the project check what the living evidence base is measured
 against. The evidence base is built automatically from the abstracts of randomized trials: for each abstract a
 program writes down every result it states between two groups. This page holds four kinds of checks. Each
-reviewer has one personal code, every answer is saved as soon as a screen is saved, and the parts can be done in
-any order, over as many sittings as the reviewer likes, on any device.
+reviewer has one personal code, every answer is saved as soon as a screen is saved, and the parts can be done
+over as many sittings as the reviewer likes, on any device. The page asks for the order listed, the answer keys first.
 
 Live: <https://danielliangajj.github.io/leb-expert-review/> (answers go to the Supabase project shared with the rating
 sites, in the tables `lebrev_evaluators` and `lebrev_ratings`).
