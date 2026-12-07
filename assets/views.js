@@ -59,22 +59,8 @@ export function showFatal(message) {
 /** [{group, tag, title, what, size, minutes, total, done, open, unit}] in the order the page suggests. */
 function parts() {
   const out = [];
-  for (const K of keyPart.all()) {
-    out.push({
-      group: 'Check of the answer keys', tag: 'Answer key', title: K.title, unit: 'abstracts',
-      what: `For 50 abstracts on ${K.area}, you say whether you agree with each result our answer key lists: Yes, No or Cannot decide.`,
-      size: `50 abstracts, ${K.findings} findings`, minutes: K.minutes,
-      total: keyPart.total(K), done: session ? keyPart.done(K) : 0, open: () => keyPart.open(K),
-    });
-  }
-  if (casePart.available()) {
-    out.push({
-      group: 'Case study', tag: 'Case study', title: 'Trials three systematic reviews do not include', unit: 'papers',
-      what: `For ${casePart.total()} reports of trials of a GLP-1 receptor agonist against placebo, you say whether the trial meets the inclusion criteria of a Cochrane review that does not include it.`,
-      size: `${casePart.total()} papers`, minutes: casePart.minutes(),
-      total: casePart.total(), done: session ? casePart.done() : 0, open: () => casePart.open(),
-    });
-  }
+  // The records come first: an answer key shows the findings of the same abstracts, and a reviewer who has seen it
+  // would judge the records by it.
   for (const set of recordPart.all()) {
     out.push({
       group: 'Second reading of records', tag: 'Second reading', title: set.title, unit: 'records',
@@ -89,6 +75,22 @@ function parts() {
       what: `For ${recordPart.total(set)} single results that more than one program wrote down from abstracts on ${set.area}, you say whether each is a correct reading of its abstract. The page does not say which program wrote which.`,
       size: `${recordPart.total(set)} records`, minutes: recordPart.minutes(set),
       total: recordPart.total(set), done: session ? recordPart.done(set) : 0, open: () => recordPart.open(set),
+    });
+  }
+  for (const K of keyPart.all()) {
+    out.push({
+      group: 'Check of the answer keys', tag: 'Answer key', title: K.title, unit: 'abstracts',
+      what: `For 50 abstracts on ${K.area}, you say whether you agree with each result our answer key lists: Yes, No or Cannot decide.`,
+      size: `50 abstracts, ${K.findings} findings`, minutes: K.minutes,
+      total: keyPart.total(K), done: session ? keyPart.done(K) : 0, open: () => keyPart.open(K),
+    });
+  }
+  if (casePart.available()) {
+    out.push({
+      group: 'Case study', tag: 'Case study', title: 'Trials three systematic reviews do not include', unit: 'papers',
+      what: `For ${casePart.total()} reports of trials of a GLP-1 receptor agonist against placebo, you say whether the trial meets the inclusion criteria of a Cochrane review that does not include it.`,
+      size: `${casePart.total()} papers`, minutes: casePart.minutes(),
+      total: casePart.total(), done: session ? casePart.done() : 0, open: () => casePart.open(),
     });
   }
   return out;
@@ -472,7 +474,7 @@ function showHome(flash = '', first = false) {
     flash ? h('p', { class: 'note-done' }, flash) : null,
     h('h1', {}, allDone ? 'Thank you' : `Welcome, ${session.name}`),
     h('p', { class: 'lede' }, allDone ? 'You have finished every part.'
-      : 'Please do the parts in the order listed if you can, the answer keys first; each can be done over as many sittings as you like. You may have been asked to do some of them only. Stop whenever you like and come back with your code.'),
+      : 'Please do the parts in the order listed if you can: the single records first, then the answer keys. Each can be done over as many sittings as you like. You may have been asked to do some of them only. Stop whenever you like and come back with your code.'),
     first ? codeLine() : null,
     groups.map((g) => [
       h('h2', { class: 'group-title' }, g.name),
