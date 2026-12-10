@@ -140,6 +140,9 @@ programs, `"task": "compare"`, `no` 1 to 96):
  "comment": "...", "version": "2026-12-06", "changed": false}
 ```
 
+`version` is the version of the data file the item came from (`2026-12-10` for the comparison of programs since its
+records were drawn again on that day, before any reviewer had registered).
+
 ## The data files
 
 Written by `scripts/expert_review_site.py build <this folder>` of the evidence base repository; do not edit them
@@ -151,7 +154,7 @@ looks for words that must not be on the page.
 data/key_mdd.json, key_t2d.json, key_ob.json   the three answer keys (abstracts, rows, notes written with the key)
 data/case.json                                 the 61 papers, the three reviews, their criteria and included trials
 data/records.json                              2 sets of 40 records, each with its abstract
-data/compare.json                              2 sets of 96 records, each with its abstract (`compare`, not `build`, writes it)
+data/compare.json                              2 sets of 96 records, each with its abstract (a script of its own writes it; drawn again on 2026-12-10)
 ```
 
 ## Files
